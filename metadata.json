@@ -1,0 +1,6 @@
+{
+  "name": "LIFE DESIGN — Ирээдүйн зорилгоо бодит үйлдэл болгох нь",
+  "description": "Design Thinking MMS211 — 18–25 насны залуусын зорилго ба бодит үйлдлийн зөрүүг судалж, 7 хоногийн Life Map туршилтаар баталгаажуулсан танилцуулга.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

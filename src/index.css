@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-obsidian: #0a0b0c;
+  --surface-charcoal: #121417;
+  --surface-elevated: #171a1e;
+  --cream: #f7f5ef;
+  --white: #f9f9f9;
+  --ink: rgba(255, 255, 255, 0.86);
+  --ink-muted: rgba(255, 255, 255, 0.56);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --accent: #d6523a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Central Life Map axis vertical hairlines */
+.lifemap-axis-line {
+  background: linear-gradient(
+    to bottom,
+    rgba(214, 82, 58, 0) 0%,
+    rgba(255, 255, 255, 0.14) 12%,
+    rgba(255, 255, 255, 0.14) 88%,
+    rgba(214, 82, 58, 0) 100%
+  );
+}
+
+/* Reference-inspired entrance animations under reduced-motion guard */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: riseIn 0.55s cubic-bezier(0.33, 0.9, 0.35, 1) 0.12s both;
+  }
+
+  .anim-line-1 {
+    animation: lineIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  }
+  .anim-line-2 {
+    animation: lineIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+  }
+  .anim-line-3 {
+    animation: lineIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+  }
+  .anim-line-4 {
+    animation: lineIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.54s both;
+  }
+
+  .anim-mark {
+    transform-origin: 50% 50%;
+    animation: markIn 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) 0.7s both;
+  }
+
+  .anim-left {
+    animation: blockInL 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+
+  .anim-right {
+    animation: blockInR 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both;
+  }
+
+  .compass-ring-spin {
+    transform-origin: 60px 60px;
+    animation: compassRingSpin 28s linear infinite;
+  }
+
+  .compass-needle-glide {
+    transform-origin: 60px 60px;
+    animation: compassNeedleGlide 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+}
+
+@keyframes compassRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes compassNeedleGlide {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lineIn {
+  0% {
+    opacity: 0;
+    transform: translateY(0.26em);
+    clip-path: inset(100% -30% 0% -30%);
+  }
+  35% {
+    opacity: 1;
+  }
+  90% {
+    clip-path: inset(0% -30% -100% -30%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-80% -30% -100% -30%);
+  }
+}
+
+@keyframes markIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blockInL {
+  from {
+    opacity: 0;
+    transform: translate(-12px, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blockInR {
+  from {
+    opacity: 0;
+    transform: translate(12px, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
